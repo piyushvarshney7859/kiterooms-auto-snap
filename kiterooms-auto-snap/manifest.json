@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "Kiterooms Auto Slide Snap",
+  "version": "1.1",
+  "description": "Automatically captures PPT slides on kiterooms.app and exports them as a single PDF.",
+  "permissions": ["downloads", "activeTab", "storage", "unlimitedStorage"],
+  "host_permissions": ["*://*.kiterooms.app/*"],
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.kiterooms.app/*"],
+      "js": ["content.js"]
+    }
+  ]
+}

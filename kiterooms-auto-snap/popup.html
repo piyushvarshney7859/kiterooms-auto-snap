@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <style>
+    body { font-family: Arial, sans-serif; width: 230px; padding: 14px; }
+    h3 { margin: 0 0 10px; font-size: 16px; }
+    button {
+      width: 100%; padding: 9px; border: none; border-radius: 6px;
+      font-weight: bold; cursor: pointer; color: white; background: #2563eb;
+      margin-top: 8px;
+    }
+    button.stop { background: #dc2626; }
+    button.pdf { background: #16a34a; }
+    button.clear { background: #6b7280; font-size: 12px; padding: 6px; }
+    .row { margin: 12px 0; font-size: 13px; }
+    input[type="range"] { width: 100%; }
+    .status { font-size: 12px; color: #555; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <h3>📸 Kiterooms Auto Snap</h3>
+
+  <div class="row">
+    <label>Change Threshold: <b><span id="threshVal">10</span>%</b></label>
+    <input type="range" id="threshold" min="3" max="30" value="10" />
+  </div>
+
+  <button id="toggleBtn">Start Auto-Capture</button>
+  <button id="exportPdfBtn" class="pdf">📄 Export All as PDF</button>
+  <button id="clearBtn" class="clear">🗑️ Clear Saved Slides</button>
+
+  <div class="status" id="statusText">Slides saved: 0</div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
